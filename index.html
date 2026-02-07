@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitação de Reembolso | Cash no Pix</title>
+
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --neon-green: #39ff14;
+            --text-gray: #b0b0b0;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: white;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--neon-green);
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: rgba(57, 255, 20, 0.1);
+            color: var(--neon-green);
+            border-radius: 4px;
+            font-size: 10px;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--neon-green);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--neon-green);
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .footer-note {
+            font-size: 11px;
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="badge">SISTEMA DE GARANTIA ASSEGURADO</span>
+        <h1>Reembolso Cash no Pix</h1>
+        <p>Preencha os dados abaixo para processar sua devolução via instituição bancária.</p>
+    </div>
+
+    <form onsubmit="return false;">
+        <div class="form-group">
+            <label>Nome Completo</label>
+            <input type="text" required>
+        </div>
+
+        <div class="form-group">
+            <label>E-mail de Cadastro</label>
+            <input type="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Tipo de Chave PIX</label>
+            <select required>
+                <option value="" disabled selected>Selecione o tipo</option>
+                <option>CPF</option>
+                <option>E-mail</option>
+                <option>Telefone</option>
+                <option>Chave Aleatória</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Chave PIX</label>
+            <input type="text" required>
+        </div>
+
+        <button id="btn" class="btn-submit" onclick="processar()">
+            Solicitar Reembolso Agora
+        </button>
+    </form>
+
+    <div class="footer-note">
+        Sua solicitação será analisada pela instituição financeira.<br>
+        Processamento seguro via Protocolo SSL.
+    </div>
+</div>
+
+<script>
+    function processar() {
+        const btn = document.getElementById("btn");
+        btn.disabled = true;
+        btn.innerText = "Processando...";
+
+        setTimeout(() => {
+            window.location.href = "https://siteoficial-url.github.io/reembolso.com/";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
